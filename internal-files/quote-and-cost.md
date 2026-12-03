@@ -28,8 +28,12 @@ Quote line items on the studio API use rupees.
 Certified carbon accounting, offsets marketplace, universal Shopify checkout injection, audited emissions. Also excluded: native mobile apps, enterprise multi-tenancy unless explicitly scoped, data migration, 24/7 support, custom hardware, penetration-test certification and full legal/tax compliance certification.
 
 ## Still open before a quote is sent
-- Tax inclusive or exclusive
-- Revisions included
-- Whether a contract signature is required
-- Quote valid-until date
-- Warranty, support, cancellation and IP terms
+
+| Item | Owner | Status | Due gate / build impact |
+|---|---|---|---|
+| CT-01 Shopify fields/scopes/webhook/read method and badge surface | Client owner + provider | Open — blocker | M1; blocks import/badge |
+| CT-02 factor source/version/formula/units/rounding and approver | Client sustainability owner | Open — blocker | M1; blocks estimates |
+| CT-03 missing weight/distance behavior | Client sustainability owner | Open — blocker | M1; blocks estimates |
+| CT-04 badge placement, methodology/limitations and visibility | Client owner | Open — blocker | M2; blocks badge |
+| CT-05 synthetic orders, acceptance signatory and retention | Client owner | Open — blocker | M2/M3; blocks acceptance |
+| CT-06 tax inclusive/exclusive, revisions, contract signature, quote validity, warranty, support, cancellation and IP | Studio lead + Client owner | Open — commercial gate | Blocks quote/contract |

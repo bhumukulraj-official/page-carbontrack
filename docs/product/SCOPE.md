@@ -1,6 +1,6 @@
 # Scope and commercial plan — CarbonTrack
 
-**Approved scope and budget.** Price: **₹30,500**. Scope changes need a written change request.
+**Proposed bounded pilot, pending client acceptance.** The original request remains in `internal-files/request.md`; this file records the recommended pilot boundary after the delivery review. Price: **₹30,500**. Scope changes need a written change request.
 
 ## Included pilot
 1. **F1:** Import agreed Shopify order fields.
@@ -37,8 +37,9 @@ Payment proposal (negotiable): 50% ₹15,250 upon accepted quote/agreement; 50% 
 No delivery date is promised without provider approval and samples. Estimate duration after M1. New connectors, extra roles/branches, larger batch sizes or previously excluded promises require written change request with revised price/date; do not absorb them into this budget. Revision count, warranty length, maintenance pricing, cancellation/refund rules and IP transfer terms remain open commercial decisions, not assumed free services.
 
 ## Go / no-go conditions
-- No certified green claims or offset claims.
-- Unverified factors cannot imply environmental certification.
-- Checkout extension eligibility must be confirmed.
+- No certified green, audited-emissions or offset claims.
+- Unverified factors cannot imply environmental certification; only the approved factor version is used.
+- Missing weight/distance follows the approved block/fallback and never becomes an invented zero.
+- Checkout-extension eligibility must be confirmed; otherwise the approved post-purchase/page surface is used.
 
 If provider access is denied, stop and obtain approval for a manual/import fallback or re-quote; do not substitute unauthorized scraping, fabricated responses, fake paid transactions or an undocumented connector.

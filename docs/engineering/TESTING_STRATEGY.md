@@ -1,33 +1,35 @@
 # Testing and acceptance — CarbonTrack
 
-Proposed plan; **no tests have been executed and no acceptance passed**.
+Status: **cases defined; execution not yet recorded**. Use approved synthetic Shopify orders and factor fixtures. Every case needs fixture, environment, result, timestamp, reviewer and sanitized evidence.
 
-## Feature traceability
-| Test / requirement | Scenario | Expected evidence |
-|---|---|---|
-| AT-01 / F1 | Import agreed Shopify order fields | Approved fixture exercises the workflow; operator verifies persisted result or exported artifact, correct permission and a clear error for invalid input. |
-| AT-02 / F2 | Apply client-approved emissions factor version | Approved fixture exercises the workflow; operator verifies persisted result or exported artifact, correct permission and a clear error for invalid input. |
-| AT-03 / F3 | Display clearly labeled estimated order footprint | Approved fixture exercises the workflow; operator verifies persisted result or exported artifact, correct permission and a clear error for invalid input. |
-| AT-04 / F4 | Publish methodology and limitations beside an optional badge | Approved fixture exercises the workflow; operator verifies persisted result or exported artifact, correct permission and a clear error for invalid input. |
+## Feature acceptance cases
 
-## Domain-specific review
-- Verify the exact sequence `imported → inputs_validated → estimated → reviewed → displayed` on approved fixtures, including a rejected/failed branch; record actual transition guards in implementation tests.
-- Validate the entity relationships in ARCHITECTURE.md: deleting or editing one order cannot corrupt related factor records; archived records follow the agreed retention policy.
-- Review each product-specific constraint below with a named business owner, not only a developer:
-- No certified green claims or offset claims.
-- Unverified factors cannot imply environmental certification.
-- Checkout extension eligibility must be confirmed.
+| ID | Feature | Pass case | Fail case |
+|---|---|---|---|
+| CT-F1-P / CT-F1-F | Shopify import | **Pass:** an approved order with agreed fields imports once with source ID and raw-field snapshot. | **Fail:** invalid HMAC/shop/scope, malformed order or duplicate event is rejected/deduplicated with no estimate; unsigned/cross-store/non-operator config is denied. |
+| CT-F2-P / CT-F2-F | Approved factors | **Pass:** the approved factor version/formula/units/rounding produces the expected validated inputs and estimate. | **Fail:** unapproved factor, unit mismatch or missing weight/distance follows the approved block/fallback and never invents zero; worker cannot approve factors. |
+| CT-F3-P / CT-F3-F | Labelled estimate | **Pass:** the estimate shows kgCO2e, “estimate” label, factor version and assumptions with approved rounding. | **Fail:** calculation failure or missing inputs shows no public value; no certified/offset wording appears; public cannot edit/publish. |
+| CT-F4-P / CT-F4-F | Methodology/badge | **Pass:** approved methodology/limitations publish with the optional badge and only published fields are public. | **Fail:** missing methodology blocks the badge; publish failure preserves the prior version; worker/public cannot publish; cross-store config is denied. |
 
-## Automated checks before release
-- Unit: validation boundaries, state guards, deterministic totals/rules and timezone-sensitive dates. Financial units must survive save/read/export without a 100x error.
-- Integration: DB constraints, provider sandbox request/response mapping, denied OAuth scope, timeout/rate limit and expired credentials. No mock-only “production ready” claim.
-- Retry/concurrency: resend one input/event twice, crash after persistence and retry, then prove no duplicate irreversible action. Test concurrent requests to a scarce slot/stock/ticket when applicable.
-- Access control: anonymous user denied on private routes; user A cannot read/update user B objects; operator access cannot disclose secrets. Worker-only configuration permissions tested instead of irrelevant signup tests.
-- Abuse: oversize/malformed upload, injected HTML/script, prompt injection for AI paths, invalid webhook signature and unsafe URLs where those surfaces exist.
-- End-to-end: approved fixture through F1–F4 to final visible artifact/history; UI loading/empty/error/retry states and keyboard/mobile checks where UI exists.
+## State and calculation checks
 
-## Operational acceptance
-Deploy staging, run smoke test, restore backup into isolated storage/database and verify one representative record/artifact. Validate error notifications without posting private data. Record tested provider sandbox versus production clearly, with consent for any production test transaction.
+- Verify every transition in `PILOT_SPEC.md` §"State and action rules", including missing inputs, re-estimation and unpublish.
+- Test factor version changes, decimal rounding, missing weight/distance, zero/negative values if allowed and a known hand-calculated fixture.
+- Replay the same Shopify order/event and confirm one order/estimate version; a factor/input change requires re-review before display.
+
+## Security and operational checks
+
+- Public sees only published estimate/methodology/limitations; raw orders, factors and configuration are inaccessible; worker cannot approve/publish.
+- Shopify tokens and buyer PII are absent from logs/public pages; retention and field minimization are verified.
+- Staging smoke, backup restore and one representative order/factor/estimate/badge verification are recorded before M3.
 
 ## Release gate / evidence register
-No unresolved critical/high security or data-loss defects; business owner approves F1–F4 and exclusions. Record test ID, fixture, environment, result, timestamp, sanitized screenshot/log and reviewer in the actual handover. All current results are **NOT RUN**. Numeric load/accuracy targets require agreed representative samples; no benchmark is invented here.
+
+No unresolved critical/high security, misleading-claim or data-loss defect is accepted. The client approves F1–F4, factor/methodology/placement and exclusions. All current results are **NOT RUN**.
+
+| Evidence item | Required record |
+|---|---|
+| Test execution | Test ID, fixture ID, environment, result, timestamp and reviewer |
+| Calculation evidence | Order inputs, factor version/formula/units/rounding and expected vs actual estimate |
+| Publish evidence | Methodology/limitations version, badge visibility and sanitized public result |
+| Handover | Accepted limitations, retention owner and client signatory |
