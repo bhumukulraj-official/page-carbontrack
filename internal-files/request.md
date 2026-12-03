@@ -23,8 +23,8 @@ Calculates carbon footprint per order & shows badge on checkout.
 - **F4:** Publish methodology and limitations beside an optional badge.
 
 ## Budget the request would carry
-- Proposed: ₹18,000
-- Same amount in paise for `POST /requests`: 1800000
+- Proposed: ₹30,500
+- Same amount in paise for `POST /requests`: 3050000
 - Currency: INR
 - Flexible: no, until a client negotiates
 - Deadline: not set

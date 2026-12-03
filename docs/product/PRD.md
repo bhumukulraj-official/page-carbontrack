@@ -1,6 +1,6 @@
 # Product requirements — CarbonTrack
 
-Status: approved for build. Budget envelope: ₹18,000.
+Status: approved for build. Budget envelope: ₹30,500.
 
 ## Business problem
 Eco brands want to prove green claims. The original business claims are supplied assumptions, not independently validated market statistics.
